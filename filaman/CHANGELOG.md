@@ -3,6 +3,10 @@
 All notable changes to this add-on are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## 3.7.2
+
+- Updated FilaMan to [v3.7.2](https://github.com/Fire-Devils/filaman-system/releases/tag/v3.7.2).
+
 ## 3.7.1
 
 - Updated FilaMan to [v3.7.1](https://github.com/Fire-Devils/filaman-system/releases/tag/v3.7.1).
