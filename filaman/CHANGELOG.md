@@ -6,9 +6,6 @@ All notable changes to this add-on are documented here. The format follows
 ## 3.8.0
 
 - Updated FilaMan to [v3.8.0](https://github.com/Fire-Devils/filaman-system/releases/tag/v3.8.0).
-
-## Unreleased
-
 - Added optional HTTPS (`ssl`, `certfile`, `keyfile`) using certificates from Home Assistant's /ssl folder.
 - Start FilaMan with the same gunicorn command as the app image (config file, FilaMan worker, `WEB_CONCURRENCY`).
 
