@@ -30,5 +30,20 @@ configuration:
     description: >-
       Quelle für Filament- und Hersteller-Abfragen. Leer lassen, um
       https://db.filaman.app zu verwenden.
+  ssl:
+    name: HTTPS aktivieren
+    description: >-
+      Liefert die Weboberfläche per HTTPS mit einem Zertifikat aus dem Ordner
+      /ssl von Home Assistant aus. Fehlen die Dateien, startet das Add-on nicht.
+  certfile:
+    name: Zertifikatsdatei
+    description: >-
+      Zertifikatsdatei (Full Chain) im Ordner /ssl. Wird nur bei aktiviertem
+      HTTPS verwendet.
+  keyfile:
+    name: Datei mit dem privaten Schlüssel
+    description: >-
+      Datei mit dem privaten Schlüssel im Ordner /ssl. Wird nur bei aktiviertem
+      HTTPS verwendet.
 network:
   8000/tcp: Weboberfläche

@@ -29,6 +29,19 @@ log_level: info
 | `log_level` | no | `debug`, `info`, `warning` or `error`. |
 | `cors_origins` | no | Extra origins allowed to call the API, comma separated. Leave empty unless you embed FilaMan elsewhere. |
 | `filamentdb_url` | no | Override the filament database used for lookups. Default: `https://db.filaman.app`. |
+| `ssl` | no | Serve the web interface over HTTPS. Default: `false`. |
+| `certfile` | no | Certificate file (full chain) in the `/ssl` folder. Default: `fullchain.pem`. |
+| `keyfile` | no | Private key file in the `/ssl` folder. Default: `privkey.pem`. |
+
+### HTTPS
+
+Put your certificate and key into Home Assistant's `/ssl` folder (the same one
+Home Assistant itself uses, e.g. from Let's Encrypt or your own CA), set `ssl`
+to `true` and restart the add-on. Then open `https://<HA-IP>:8083`. Plain HTTP
+requests to that port are redirected to HTTPS. If a file is missing, the add-on
+stops with an error in the log instead of falling back to HTTP.
+
+Alternatives: Tailscale serve or a reverse proxy in front of the plain HTTP port.
 
 ### Changing the admin password later
 

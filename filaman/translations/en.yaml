@@ -30,5 +30,20 @@ configuration:
     description: >-
       Source for filament and manufacturer lookups. Leave empty to use
       https://db.filaman.app.
+  ssl:
+    name: Enable HTTPS
+    description: >-
+      Serve the web interface over HTTPS using a certificate from Home
+      Assistant's /ssl folder. The add-on refuses to start if the files are
+      missing.
+  certfile:
+    name: Certificate file
+    description: >-
+      Certificate file (full chain) inside the /ssl folder. Only used when HTTPS
+      is enabled.
+  keyfile:
+    name: Private key file
+    description: >-
+      Private key file inside the /ssl folder. Only used when HTTPS is enabled.
 network:
   8000/tcp: Web interface

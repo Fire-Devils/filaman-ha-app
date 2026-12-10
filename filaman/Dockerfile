@@ -23,9 +23,18 @@ ENTRYPOINT ["/usr/bin/ha-entrypoint.sh"]
 
 # Declaring ENTRYPOINT resets the base image's CMD to empty, so repeat it
 # verbatim — nginx (8000) in front of gunicorn (127.0.0.1:8001).
-CMD ["gunicorn", "-w", "4", "-k", "uvicorn.workers.UvicornWorker", \
+# Keep in sync with the CMD in filaman-system's Dockerfile (worker count comes
+# from WEB_CONCURRENCY, inherited from the base image).
+CMD ["gunicorn", "--config", "/app/gunicorn.conf.py", \
+     "-k", "app.core.gunicorn_worker.FilaManWorker", \
      "--bind", "127.0.0.1:8001", "--timeout", "120", "--keep-alive", "5", \
      "--pid", "/tmp/filaman-gunicorn.pid", "--access-logfile", "-", "app.main:app"]
+
+# The base image probes http://localhost:8000/health, which fails as soon as
+# nginx speaks TLS on 8000 (option "ssl"). Probe gunicorn directly instead; it
+# is plain HTTP in both modes.
+HEALTHCHECK --interval=30s --timeout=5s --start-period=15s --retries=3 \
+    CMD python3 -c "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8001/health', timeout=4)"
 
 ARG BUILD_VERSION
 LABEL \

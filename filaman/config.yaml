@@ -13,12 +13,18 @@ ports:
   "8000/tcp": 8083
 ports_description:
   "8000/tcp": FilaMan web interface
-webui: "http://[HOST]:[PORT:8000]"
+webui: "[PROTO:ssl]://[HOST]:[PORT:8000]"
+map:
+  - type: ssl
+    read_only: true
 options:
   admin_email: ""
   admin_password: ""
   admin_language: en
   log_level: info
+  ssl: false
+  certfile: fullchain.pem
+  keyfile: privkey.pem
 schema:
   admin_email: "email"
   admin_password: "password"
@@ -27,3 +33,6 @@ schema:
   log_level: "list(debug|info|warning|error)?"
   cors_origins: "str?"
   filamentdb_url: "url?"
+  ssl: "bool"
+  certfile: "str"
+  keyfile: "str"
