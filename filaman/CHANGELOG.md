@@ -3,6 +3,10 @@
 All notable changes to this add-on are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## 3.8.0
+
+- Updated FilaMan to [v3.8.0](https://github.com/Fire-Devils/filaman-system/releases/tag/v3.8.0).
+
 ## Unreleased
 
 - Added optional HTTPS (`ssl`, `certfile`, `keyfile`) using certificates from Home Assistant's /ssl folder.
